@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "StreamLoom Companion",
+  "version": "1.0.0",
+  "description": "Locks the StreamLoom macOS enhancer onto the playing video on any site by reporting its on-screen bounds. Never reads pixels.",
+  "minimum_chrome_version": "116",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "lib/streamloom-core.js",
+        "content.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "StreamLoom",
+    "default_popup": "popup.html"
+  }
+}
